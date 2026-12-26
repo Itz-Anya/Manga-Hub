@@ -33,7 +33,7 @@ export const CREATORS: Creator[] = [
     name: "𝐌 𝐔 𝐑 𝚨 𝐋 𝐈",
     handle: "Itz-Murali",
     telegram: "ChikuBots",
-    img: "https://itz-murali-images.vercel.app/api",
+    img: "https://itz-murali-images.vercel.app/murali",
     banner: "https://random-images-anya.vercel.app/bm",
     role: "API Owner & Pro Coder",
     about:
