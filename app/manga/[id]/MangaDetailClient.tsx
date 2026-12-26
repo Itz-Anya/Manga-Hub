@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Bookmark, BookmarkCheck, ChevronRight } from "lucide-react";
-import { getManga, listAllChapters, coverUrl, pickTitle, pickDescription, authorNames } from "@/lib/mangadex";
+import { getManga, listAllChapters, coverUrl, proxiedImage, pickTitle, pickDescription, authorNames } from "@/lib/mangadex";
 import { Layout } from "@/components/panelio/Layout";
 import { PanelSkeleton } from "@/components/panelio/Skeleton";
 import { setBookmark, upsertEntry, useLibrary } from "@/lib/library";
@@ -71,7 +71,7 @@ export default function MangaDetailClient({ id }: { id: string }) {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[320px_1fr]">
           <div>
             <div className="panel-border relative overflow-hidden bg-[color:var(--panel)]">
-              {cover && <img referrerPolicy="no-referrer" src={cover} alt={title} className="aspect-[2/3] w-full object-cover" />}
+              {cover && <img referrerPolicy="no-referrer" src={proxiedImage(cover)} alt={title} className="aspect-[2/3] w-full object-cover" />}
               <div className="halftone absolute inset-0 opacity-20 mix-blend-multiply" />
             </div>
             <button

@@ -108,6 +108,12 @@ export function coverUrl(manga: Manga, size: 256 | 512 | "orig" = 512): string |
   return `${UPLOADS}/covers/${manga.id}/${fileName}${suffix}`;
 }
 
+// MangaDex serves the wrong image to hotlinking sites, so browser <img> tags
+// must load covers through our own /api/image proxy.
+export function proxiedImage(url: string): string {
+  return url.startsWith(`${UPLOADS}/`) ? `/api/image?url=${encodeURIComponent(url)}` : url;
+}
+
 export function authorNames(manga: Manga): { author: string; artist: string } {
   const author = manga.relationships.find((r) => r.type === "author");
   const artist = manga.relationships.find((r) => r.type === "artist");

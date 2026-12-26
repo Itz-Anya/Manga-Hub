@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { coverUrl, pickTitle, type Manga } from "@/lib/mangadex";
+import { coverUrl, pickTitle, proxiedImage, type Manga } from "@/lib/mangadex";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -25,7 +25,7 @@ export function MangaTile({ manga, size = "md", index = 0 }: { manga: Manga; siz
           {cover ? (
             <img
               referrerPolicy="no-referrer"
-              src={cover}
+              src={proxiedImage(cover)}
               alt={title}
               loading="lazy"
               className="h-full w-full object-cover grayscale-[0.15] transition-all duration-500 group-hover:grayscale-0"

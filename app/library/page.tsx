@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Layout } from "@/components/panelio/Layout";
 import { useLibrary, removeEntry, type LibraryEntry } from "@/lib/library";
+import { proxiedImage } from "@/lib/mangadex";
 
 type Tab = "continue" | "bookmarks" | "history";
 
@@ -99,7 +100,7 @@ export default function LibraryPage() {
                 <li key={e.mangaId} className="group grid grid-cols-[64px_1fr_auto] items-center gap-4 py-4">
                   <Link href={`/manga/${e.mangaId}`} className="block">
                     <div className="panel-border aspect-[2/3] w-16 overflow-hidden bg-[color:var(--panel)]">
-                      {e.cover && <img referrerPolicy="no-referrer" src={e.cover} alt="" className="h-full w-full object-cover" />}
+                      {e.cover && <img referrerPolicy="no-referrer" src={proxiedImage(e.cover)} alt="" className="h-full w-full object-cover" />}
                     </div>
                   </Link>
                   <div className="min-w-0">
